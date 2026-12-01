@@ -61,6 +61,9 @@ Every widget with its settings and screenshots: [English](docs/en/README.md) | [
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (bluefox) Fixed the build of the vis-2 widgets, which made the release of 1.3.0 fail: esbuild is installed explicitly now
+
 ### 1.3.0 (2026-12-01)
 * (bluefox) Made widgets to be compatible with vis2
 * (bluefox) All widgets were ported to vis-2 as React widgets, without jQuery and without the vis-1 libraries
