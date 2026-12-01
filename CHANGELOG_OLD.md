@@ -1,4 +1,7 @@
 # Older changes
+## 1.1.6 (2016-07-13)
+* (bluefox) support of vis APP
+
 ## 1.1.4 (2016-06-28)
 * (jens-maus) improved german translation of weather terms
 

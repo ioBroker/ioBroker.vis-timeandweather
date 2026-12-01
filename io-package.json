@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "vis-timeandweather",
-    "version": "1.3.0",
+    "version": "1.3.1",
     "news": {
+      "1.3.1": {
+        "en": "Fixed the build of the vis-2 widgets, which made the release of 1.3.0 fail: esbuild is installed explicitly now",
+        "de": "Build der Vis-2-Widgets behoben, wodurch 1.3.0 fehlschlug: esbuild ist jetzt explizit installiert",
+        "ru": "Исправлена сборка виджетов vis-2, из-за которой выпуск 1.3.0 завершился неудачей: теперь esbuild установлен явно",
+        "pt": "Corrigida a compilação dos widgets vis-2, que falhou a versão 1.3.0: o esbuild está instalado agora",
+        "nl": "De build van de vis-2-widgets is opgelost, waardoor de release van 1.3.0 mislukte: esbuild is nu expliciet geïnstalleerd",
+        "fr": "Correction du build des widgets Vis-2, qui a fait échouer la sortie de la 1.3.0 : esbuild est désormais installé",
+        "it": "Risolta la build dei widget vis-2, che faceva fallire la versione 1.3.0: esbuild è ora installato",
+        "es": "Se corrigió la creación de los widgets vis-2, que hacía que la versión 1.3.0 fallara: esbuild ya está instalado de forma explícita",
+        "pl": "Naprawiono kompilację widżetów vis-2, co spowodowało niepowodzenie wydania wersji 1.3.0: esbuild jest teraz zainstalowany jawnie",
+        "uk": "Виправлено збірку віджетів vis-2, що призвело до невдачі випуску 1.3.0: esbuild встановлено явно зараз",
+        "zh-cn": "修复了导致 1.3.0 版本发布失败的 vis-2 控件的构建：esbuild 现已明确安装"
+      },
       "1.3.0": {
         "en": "Made widgets to be compatible with vis2\nAll widgets were ported to vis-2 as React widgets, without jQuery and without the vis-1 libraries\nvis-2: the palette shows the icon of the widget set and a description of every widget in its tooltip\nThe widgets print the names of week days and months in all languages of vis-2, not only in en/de/ru\nWeather: known weather conditions are translated into all languages of vis-2; a text that is not known is shown as it is instead of being replaced by a similar condition (e.g., \"Rain\" was shown as \"Mixed rain and snow\" and an empty text as \"Tornado\")\nWeather: values that are not set do not leave empty lines like \"High: ° Low: °\" any more\nWeather: the group names of the forecast days in the editor were one day off\nSimpleDate: English ordinal numbers are correct for the 21st, 22nd, 23rd and 31st and with a leading zero\nSvg Clock: several clocks on one view no longer share the tick colors of the first one\nAdded documentation for every vis-2 widget with screenshots (English and German)\nThe adapter icon is an SVG now\nUpdated packages and GitHub actions",
         "de": "Widgets mit Vis2 kompatibel gemacht\nAlle Widgets wurden als React-Widgets auf Vis-2 portiert, ohne jQuery und ohne Vis-1-Bibliotheken\nvis-2: Die Palette zeigt das Symbol des Widget-Sets und eine Beschreibung im Tooltip\nDie Widgets drucken Wochentage und Monate in allen Sprachen von Vis-2, nicht nur in en/de/ru\nWetter: Bekannte Wetterbedingungen werden in alle Sprachen von Vis-2 übersetzt; ein unbekannter Text wird unverändert angezeigt und nicht durch einen ähnlichen ersetzt (z. B. „Regen“ als „gemischter Regen und Schnee“ und ein leerer Text als „Tornado“)\nWetter: Ungesetzte Werte lassen keine Leerzeilen wie „Hoch:° Niedrig:°“\nWetter: Die Gruppennamen der Prognosetage im Editor waren ein Tag frei\nSimpleDate: Englische Ordinalzahlen sind korrekt für 21., 22., 23. und 31. mit einer Null\nSvg Uhr: mehrere Uhren auf einmal haben nicht mehr die Häkchenfarben der ersten\nDokumentation für jedes Vis-2-Widget mit Screenshots (Englisch und Deutsch)\nDas Adaptersymbol ist jetzt SVG\nNeue Pakete und GitHub-Aktionen",
@@ -54,11 +67,6 @@
         "en": "better translations",
         "de": "better translations",
         "ru": "better translations"
-      },
-      "1.1.3": {
-        "en": "enable widgets for https too",
-        "de": "enable widgets for https too",
-        "ru": "enable widgets for https too"
       }
     },
     "titleLang": {

@@ -61,7 +61,7 @@ Every widget with its settings and screenshots: [English](docs/en/README.md) | [
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 1.3.1 (2026-12-01)
 * (bluefox) Fixed the build of the vis-2 widgets, which made the release of 1.3.0 fail: esbuild is installed explicitly now
 
 ### 1.3.0 (2026-12-01)
@@ -87,9 +87,6 @@ Every widget with its settings and screenshots: [English](docs/en/README.md) | [
 
 ### 1.1.7 (2017-01-05)
 * (bluefox) add update interval for weather
-
-### 1.1.6 (2016-07-13)
-* (bluefox) support of vis APP
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
