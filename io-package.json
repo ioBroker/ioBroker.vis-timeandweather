@@ -39,6 +39,7 @@
         "it": "Refactoring del processo di costruzione fatto",
         "es": "Refactoring of build process done",
         "pl": "Zrezygnowanie procesu budowy dokonano",
+        "uk": "Виконано рефакторинг процесу збірки",
         "zh-cn": "完成的建设进程"
       },
       "1.2.1": {
@@ -51,22 +52,8 @@
         "it": "Fisso il display icona in previsioni meteo personalizzate\nRefactoring del processo di costruzione fatto",
         "es": "Arreglado la pantalla del icono en el pronóstico del tiempo personalizado\nRefactoring of build process done",
         "pl": "Fixed ikony wyświetlają się w niestandardowej prognozy pogodowej\nZrezygnowanie procesu budowy dokonano",
+        "uk": "Виправлено відображення значка в користувацькому прогнозі погоди\nВиконано рефакторинг процесу збірки",
         "zh-cn": "固定在习惯天气预报中展示的图像\n完成的建设进程"
-      },
-      "1.1.7": {
-        "en": "add update interval for weather",
-        "de": "Updateintervalle für Wetter hinzugefügt",
-        "ru": "Добавлен интервал обновления для погоды"
-      },
-      "1.1.6": {
-        "en": "support of vis APP",
-        "de": "support of vis APP",
-        "ru": "support of vis APP"
-      },
-      "1.1.4": {
-        "en": "better translations",
-        "de": "better translations",
-        "ru": "better translations"
       }
     },
     "titleLang": {
@@ -121,6 +108,11 @@
     "restartAdapters": [
       "vis",
       "vis-2"
+    ],
+    "dependencies": [
+      {
+        "js-controller": ">=5.0.19"
+      }
     ],
     "adminUI": {
       "config": "none"
