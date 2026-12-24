@@ -222,14 +222,16 @@
 
             // success event
             scriptEle.addEventListener('load', function () {
-                vis.binds.timeandweather.loadedJS[url].forEach(function (cb) {
+                var callbacks = vis.binds.timeandweather.loadedJS[url];
+                // set it before the callbacks are called, as they can call loadJS with the same URL
+                vis.binds.timeandweather.loadedJS[url] = true;
+                callbacks.forEach(function (cb) {
                     try {
                         cb && cb();
                     } catch (e) {
                         console.error('Error on loading "' + url + '" file', e);
                     }
                 });
-                vis.binds.timeandweather.loadedJS[url] = true;
             });
             // error event
             scriptEle.addEventListener('error', function (ev) {
@@ -606,6 +608,10 @@
         },
         updateCustomWeather: function (data) {
             vis.binds.timeandweather.loadJS('widgets/timeandweather/js/jquery.zweatherfeed.js', function () {
+                // not initialized yet: tplTwCustomWeather draws the current values after the init
+                if (!$('#' + data.wid).data('options')) {
+                    return;
+                }
                 var getValue = vis.binds.timeandweather.getValue;
                 var weather = {
                     units: {
@@ -777,68 +783,71 @@
             });
         },
         tplTwCustomWeather: function (view, data) {
-            setTimeout(function () {
-                var wid = data.attr('wid');
-                var $wid = $('#' + wid);
-                $wid.weatherfeed('', {
-                    lang: data.attr('language') || vis.language,
-                    custom: true,
-                    city: data.attr('city'),
-                    humidity: true,
-                    forecast: true,
-                    link: false,
-                    resizable: false
-                });
+            vis.binds.timeandweather.loadJS('widgets/timeandweather/js/jquery.zweatherfeed.js', function () {
+                setTimeout(function () {
+                    var wid = data.attr('wid');
+                    var $wid = $('#' + wid);
+                    $wid.weatherfeed('', {
+                        lang: data.attr('language') || vis.language,
+                        custom: true,
+                        city: data.attr('city'),
+                        humidity: true,
+                        forecast: true,
+                        link: false,
+                        resizable: false
+                    });
 
-                var handler = function () {
-                    vis.binds.timeandweather.updateCustomWeather(data);
-                };
+                    var handler = function () {
+                        vis.binds.timeandweather.updateCustomWeather(data);
+                    };
 
-                $wid.data('handler', handler);
-                $wid.data('options', data);
+                    $wid.data('handler', handler);
+                    // do not use the key "options" here: weatherfeed stores its own options there
+                    $wid.data('weatherData', data);
 
-                for (var attr in data) {
-                    if (data.hasOwnProperty(attr)) {
-                        if (attr.match(/-oid$/) && data[attr] && data[attr] !== 'nothing_selected') {
-                            if (data[attr][0] === '{') {
-                                var oids = vis.extractBinding(data[attr]);
-                                for (var oid = 0; oid < oids.length; oid++) {
-                                    vis.states.bind(oids[oid].visOid + '.val', handler);
+                    for (var attr in data) {
+                        if (data.hasOwnProperty(attr)) {
+                            if (attr.match(/-oid$/) && data[attr] && data[attr] !== 'nothing_selected') {
+                                if (data[attr][0] === '{') {
+                                    var oids = vis.extractBinding(data[attr]);
+                                    for (var oid = 0; oid < oids.length; oid++) {
+                                        vis.states.bind(oids[oid].visOid + '.val', handler);
+                                    }
+                                } else {
+                                    vis.states.bind(data[attr] + '.val', handler);
                                 }
-                            } else {
-                                vis.states.bind(data[attr] + '.val', handler);
                             }
                         }
                     }
-                }
 
-                vis.binds.timeandweather.updateCustomWeather(data);
+                    vis.binds.timeandweather.updateCustomWeather(data);
 
-                if (!$wid.data('destroy')) {
-                    $wid.data('destroy', function (wid) {
-                        var $wid = $('#' + wid);
-                        var handler = $wid.data('handler');
-                        var data = $wid.data('options');
+                    if (!$wid.data('destroy')) {
+                        $wid.data('destroy', function (wid) {
+                            var $wid = $('#' + wid);
+                            var handler = $wid.data('handler');
+                            var data = $wid.data('weatherData');
 
-                        if (data) {
-                            for (var attr in data) {
-                                if (data.hasOwnProperty(attr)) {
-                                    if (attr.match(/-oid$/) && data[attr] && data[attr] !== 'nothing_selected') {
-                                        if (data[attr][0] === '{') {
-                                            var oids = vis.extractBinding(data[attr]);
-                                            for (var oid = 0; oid < oids.length; oid++) {
-                                                vis.states.unbind(oids[oid].visOid + '.val', handler);
+                            if (data) {
+                                for (var attr in data) {
+                                    if (data.hasOwnProperty(attr)) {
+                                        if (attr.match(/-oid$/) && data[attr] && data[attr] !== 'nothing_selected') {
+                                            if (data[attr][0] === '{') {
+                                                var oids = vis.extractBinding(data[attr]);
+                                                for (var oid = 0; oid < oids.length; oid++) {
+                                                    vis.states.unbind(oids[oid].visOid + '.val', handler);
+                                                }
+                                            } else {
+                                                vis.states.unbind(data[attr] + '.val', handler);
                                             }
-                                        } else {
-                                            vis.states.unbind(data[attr] + '.val', handler);
                                         }
                                     }
                                 }
                             }
-                        }
-                    });
-                }
-            }, 110);
+                        });
+                    }
+                }, 110);
+            });
         },
         createSvgClock: function (options, el) {
             var wid = options.wid;
