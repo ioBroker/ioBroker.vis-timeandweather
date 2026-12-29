@@ -61,7 +61,7 @@ Every widget with its settings and screenshots: [English](docs/en/README.md) | [
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 1.3.2 (2026-12-29)
 * (GermanBluefox) Fixed issues found by adapter checker (#35)
 * (GermanBluefox) vis-1: fixed the empty WeatherCustom widget (#142)
 
@@ -88,9 +88,6 @@ Every widget with its settings and screenshots: [English](docs/en/README.md) | [
 ### 1.2.1 (2022-07-05)
 * (HeadCrash78) Fixed the icon display in custom weather forecast
 * (bluefox) Refactoring of build process done
-
-### 1.1.7 (2017-01-05)
-* (bluefox) add update interval for weather
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
