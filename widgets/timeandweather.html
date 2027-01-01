@@ -452,15 +452,13 @@
                             vis.views[view].widgets[wid] &&
                             vis.views[view].widgets[wid].style
                         ) {
-                            style = vis.views[view].widgets[wid].style;
+                            style = Object.assign({}, vis.views[view].widgets[wid].style);
+                        } else {
+                            style = {};
                         }
-                        style = style || {};
                         style.width = parseInt(style.width) || 85;
                         style.height = parseInt(style.height) || 85;
                         var radius = parseInt(style.width) || 85;
-                        if (vis.views[view].widgets[wid]) {
-                            vis.views[view].widgets[wid].style = style;
-                        }
 
                         // Take the smallest value
                         if (style.height < radius) {
