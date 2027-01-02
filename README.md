@@ -61,6 +61,11 @@ Every widget with its settings and screenshots: [English](docs/en/README.md) | [
 -->
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+
+- (@Apollon77) Revised all texts and the translations
+
 ### 1.3.2 (2026-12-29)
 * (GermanBluefox) Fixed issues found by adapter checker (#35)
 * (GermanBluefox) vis-1: fixed the empty WeatherCustom widget (#142)

@@ -101,9 +101,9 @@ Today's date as text. It changes right after midnight.
 | Setting | Attribute | Default | Description |
 |---|---|---|---|
 | Show day of week | `showWeekDay` | off | Puts the day of the week in front: `Thursday, ...`. |
-| Short week day | `shortWeekDay` | off | Only with *Show day of week*: `Thu`, `Do`, ... |
+| Short day of week | `shortWeekDay` | off | Only with *Show day of week*: `Thu`, `Do`, ... |
 | Short year | `shortYear` | off | `26` instead of `2026`. |
-| Prepend zero | `prependZero` | on | `05` instead of `5` for day and month. |
+| Leading zero | `prependZero` | on | `05` instead of `5` for day and month. |
 | Month as word | `monthWord` | off | `21st May, 2026` or `21. Mai 2026` instead of numbers. |
 | Short month | `shortMonth` | off | Only with *Month as word*: the first three letters, e.g. `Sep`. |
 | American format | `americanOrder` | off | English only: month before day. |
@@ -131,7 +131,7 @@ the widget, and the editor keeps the widget square.
 | Setting | Attribute | Default | Description |
 |---|---|---|---|
 | Theme | `theme` | classic | The skin, see picture. An unknown name shows `chunkySwiss`. |
-| Hide seconds | `noSeconds` | off | Without second hand. The clock is then redrawn every 15 seconds. |
+| Hide second hand | `noSeconds` | off | Without second hand. The clock is then redrawn every 15 seconds. |
 | Digital clock | `showDigital` | off | Shows the time as text below the centre, without seconds. |
 | Show am/pm | `showAmPm` | off | Only with *Digital clock*: 12-hour time with `am` / `pm`. |
 
@@ -147,7 +147,7 @@ down.
 
 | Setting | Attribute | Default | Description |
 |---|---|---|---|
-| Clock face | `face` | 24 hours | `24 hours` (`TwentyFourHourClock`) or `12 hours (AM/PM)` (`TwelveHourClock`). The 12-hour clock shows 12:00 to 11:59 and `AM` / `PM` behind the seconds. |
+| Time format | `face` | 24 hours | `24 hours` (`TwentyFourHourClock`) or `12 hours (AM/PM)` (`TwelveHourClock`). The 12-hour clock shows 12:00 to 11:59 and `AM` / `PM` behind the seconds. |
 
 The clock has a fixed size and cannot be resized: 500 px wide with 24 hours, 600 px with 12 hours, about 110 px high.
 As in vis-1, the cards start 1 em right of and below the top left corner of the widget. The colours can be changed
@@ -184,15 +184,15 @@ adapter delivers it.
 | Setting | Attribute | Default | Description |
 |---|---|---|---|
 | City | `city` | | Name above the temperature, shown in capitals. |
-| Language | `language` | as vis | Language of the week days, the months, the labels and the conditions. |
-| Speed units | `units_speed` | `km/h` | Appended to the wind speed. |
+| Language | `language` | As in vis | Language of the week days, the months, the labels and the conditions. |
+| Wind speed unit | `units_speed` | `km/h` | Appended to the wind speed. |
 
 **Group "Now"** - today and the current weather:
 
 | Setting | Attribute | Description |
 |---|---|---|
 | Temperature ID | `temperature-0-oid` | Current temperature. |
-| Condition ID | `condition-0-oid` | Current weather condition as text. |
+| Weather condition ID | `condition-0-oid` | Current weather condition as text. |
 | Humidity ID | `humidity-0-oid` | Humidity in %. |
 | Min. temperature ID / Max. temperature ID | `temperature-min-0-oid` / `temperature-max-0-oid` | Minimum and maximum of today. |
 | Wind speed ID | `wind-speed-0-oid` | Wind speed. Without it there is no wind line. |
@@ -204,7 +204,7 @@ number of the day (`1` = tomorrow ... `6`):
 
 | Setting | Attribute | Description |
 |---|---|---|
-| Condition ID | `condition-1-oid` | Weather condition of that day. |
+| Weather condition ID | `condition-1-oid` | Weather condition of that day. |
 | Min. temperature ID / Max. temperature ID | `temperature-min-1-oid` / `temperature-max-1-oid` | Temperatures of that day. |
 | Icon URL ID | `icon-1-oid` | URL of the image of that day. |
 
@@ -220,15 +220,15 @@ widget square.
 
 | Setting | Attribute | Default | Description |
 |---|---|---|---|
-| Quarter text size | `quadSize` | 60 | Size of the numbers 12, 3, 6 and 9, relative to a clock of 900 units. |
-| Quarter text color | `quadColor` | `#333` | Colour of these numbers. |
-| Quarter tick color | `quadTickColor` | `#333` | Colour of the ticks at every fifth minute. |
-| Minutes text size | `textSize` | 30 | Size of the minute numbers 0, 5, 10, ... outside the ring. |
-| Minutes text color | `textColor` | `#555` | Colour of the minute numbers. |
-| Small tick color | `tickColor` | `#555` | Colour of the other ticks. |
+| Quarter numbers size | `quadSize` | 60 | Size of the numbers 12, 3, 6 and 9, relative to a clock of 900 units. |
+| Quarter numbers color | `quadColor` | `#333` | Colour of these numbers. |
+| Hour tick color | `quadTickColor` | `#333` | Colour of the ticks at every fifth minute. |
+| Minute numbers size | `textSize` | 30 | Size of the minute numbers 0, 5, 10, ... outside the ring. |
+| Minute numbers color | `textColor` | `#555` | Colour of the minute numbers. |
+| Minute tick color | `tickColor` | `#555` | Colour of the other ticks. |
 | Show second hand | `isSeconds` | off | Shows the second hand. |
 | Hands color | `handsColor` | `#111` | Colour of the hour and minute hand. |
-| Hands color bulge | `handsColorLine` | `#666` | Colour of the line inside the hands. |
+| Hands inner line color | `handsColorLine` | `#666` | Colour of the line inside the hands. |
 | Second hand color | `handsSecColor` | `#be5639` | Only with *Show second hand*. |
 | Text font | `textFont` | Verdana | Font of all numbers. |
 
@@ -271,17 +271,17 @@ letters, 16 segments nearly all. Upper and lower case look the same.
 | Segment color ON / OFF | `colorOn` / `colorOff` | black / 10 % black | Colours of the lit and of the dark segments. |
 | Running text interval (ms) | `runStepInterval` | 0 | For a value or a text: moves the text one character to the left every that many milliseconds and lets it come in again from the right. 0: no running text. |
 | Segment count | `segmentCount` | 7 | 7, 14 or 16 segments per character. |
-| Display angle | `displayAngle` | 9 | Slant of the characters in degrees. |
+| Tilt angle | `displayAngle` | 9 | Slant of the characters in degrees. |
 | Digit height / Digit width | `digitHeight` / `digitWidth` | 20 / 12 | Proportions of a character. |
 | Digit distance | `digitDistance` | 2 | Space between the characters. |
 | Segment width | `segmentWidth` | 3 | Thickness of the segments. |
 | Segment distance | `segmentDistance` | 0.5 | Gap between the segments. |
-| Corner type | `cornerType` | pointed | Shape of the segment ends, see below. |
+| Corner type | `cornerType` | Pointed | Shape of the segment ends, see below. |
 
 ![Corner types](../img/segment-corners.png)
 
-The names of the corner types come from vis-1 and do not quite fit what they draw: *pointed* gives rounded ends, and
-*rounded* looks like *symmetric*. They were kept so that existing projects look the same.
+The names of the corner types come from vis-1 and do not quite fit what they draw: *Pointed* gives rounded ends, and
+*Rounded* looks like *Symmetric*. They were kept so that existing projects look the same.
 
 Default size: 100 x 30 px.
 

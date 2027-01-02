@@ -5,16 +5,16 @@
     "news": {
       "1.3.2": {
         "en": "Fixed issues found by adapter checker (#35)\nvis-1: fixed the empty WeatherCustom widget (#142)",
-        "de": "Adapter-Checker hat Probleme behoben (#35)\nvis-1: Leeres WeatherCustom-Widget behoben (#142)",
+        "de": "Vom Adapter-Checker gefundene Probleme behoben (#35)\nvis-1: Leeres WeatherCustom-Widget behoben (#142)",
         "ru": "Исправлены ошибки, обнаруженные средством проверки адаптеров (#35)\nvis-1: исправлен пустой виджет WeatherCustom (#142)",
-        "pt": "Problemas corrigidos pelo Adapter Checker (#35)\nvis-1: corrigiu o widget vazio WeatherCustom (#142)",
+        "pt": "Corrigidos os problemas encontrados pelo Adapter Checker (#35)\nvis-1: corrigido o widget WeatherCustom vazio (#142)",
         "nl": "Problemen opgelost die met de adapterchecker zijn gevonden (#35)\nvis-1: de lege WeatherCustom-widget is opgelost (#142)",
-        "fr": "Problèmes résolus par Adapter Checker (#35)\nvis-1 : correction du widget WeatherCustom vide (#142)",
-        "it": "Problemi risolti con Adapter Checker (#35)\nvis-1: fisso il widget WeatherCustom vuoto (#142)",
-        "es": "Solucionado problemas en Adapter Checker (#35)\nvis-1: arregló el widget WeatherCustom vacío (#142)",
+        "fr": "Correction des problèmes signalés par l'Adapter Checker (#35)\nvis-1 : correction du widget WeatherCustom vide (#142)",
+        "it": "Risolti i problemi segnalati dall'Adapter Checker (#35)\nvis-1: corretto il widget WeatherCustom vuoto (#142)",
+        "es": "Corregidos los problemas detectados por el Adapter Checker (#35)\nvis-1: corregido el widget WeatherCustom vacío (#142)",
         "pl": "Naprawiono problemy znalezione przez moduł sprawdzania adaptera (#35)\nvis-1: naprawiono pusty widżet WeatherCustom (#142)",
-        "uk": "Виправлені проблеми, знайдені перевіркою адаптера (#35)\nvis-1: виправлено порожній віджет WeatherCustom (#142)",
-        "zh-cn": "修复了适配器检查器发现的问题 (#35)\nvis-1：修复了空的 WeatherCustom 控件 (#142)"
+        "uk": "Виправлено проблеми, знайдені перевіркою адаптера (#35)\nvis-1: виправлено порожній віджет WeatherCustom (#142)",
+        "zh-cn": "修复了适配器检查器发现的问题（#35）\nvis-1：修复了空的 WeatherCustom 小部件（#142）"
       },
       "1.3.1": {
         "en": "Fixed the build of the vis-2 widgets, which made the release of 1.3.0 fail: esbuild is installed explicitly now",
@@ -70,11 +70,11 @@
       }
     },
     "titleLang": {
-      "en": "Time and weather Widgets",
-      "de": "Zeit und Wetter Widgets",
+      "en": "Time and weather widgets",
+      "de": "Zeit- und Wetter-Widgets",
       "ru": "Виджеты времени и погоды",
-      "pt": "Widgets de hora e tempo",
-      "nl": "Tijd en weer Widgets",
+      "pt": "Widgets de hora e clima",
+      "nl": "Tijd- en weerwidgets",
       "fr": "Widgets heure et météo",
       "it": "Widget ora e meteo",
       "es": "Widgets de hora y tiempo",
@@ -86,7 +86,7 @@
       "en": "Time and weather widgets for ioBroker.vis and vis-2",
       "de": "Zeit- und Wetter-Widgets für ioBroker.vis und vis-2",
       "ru": "Виджеты времени и погоды для ioBroker.vis и vis-2",
-      "pt": "Widgets de hora e tempo para ioBroker.vis e vis-2",
+      "pt": "Widgets de hora e clima para ioBroker.vis e vis-2",
       "nl": "Tijd- en weerwidgets voor ioBroker.vis en vis-2",
       "fr": "Widgets heure et météo pour ioBroker.vis et vis-2",
       "it": "Widget di ora e meteo per ioBroker.vis e vis-2",

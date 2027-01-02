@@ -15,7 +15,7 @@ Die Zeit- und Wetter-Widgets sind sieben Widgets für Uhren, Datum und Wetter. D
 - [Einfache Uhr](#einfache-uhr---tpltwsimpleclock)
 - [Einfaches Datum](#einfaches-datum---tpltwsimpledate)
 - [Cool-Uhr](#cool-uhr---tpltwcoolclock)
-- [Klappzahluhr](#klappzahluhr---tpltwflipclock)
+- [Fallblattuhr](#fallblattuhr---tpltwflipclock)
 - [Wetter (eigene Daten)](#wetter-eigene-daten---tpltwweather)
 - [SVG-Uhr](#svg-uhr---tplsvgclock)
 - [Segmentanzeige](#segmentanzeige---tplsegmentclock)
@@ -53,7 +53,7 @@ vis-1 im CSS des Projekts geschrieben hat, greift deshalb weiterhin, zum Beispie
 ```css
 /* grauer Hintergrund für die Vorhersagetage */
 .weatherForecastItem { background-color: #444; }
-/* rote Ziffern der Klappzahluhr */
+/* rote Ziffern der Fallblattuhr */
 .flip-clock-wrapper ul li a div div.inn { color: #e53935; }
 ```
 
@@ -61,18 +61,18 @@ vis-1 im CSS des Projekts geschrieben hat, greift deshalb weiterhin, zum Beispie
 |---|---|
 | Einfache Uhr | `clock` am Widget |
 | Einfaches Datum | `date` am Widget |
-| Klappzahluhr | `flip-clock-wrapper`, `flip`, `play`, `flip-clock-before`, `flip-clock-active`, `up`, `down`, `inn`, `shadow`, `flip-clock-divider`, `flip-clock-dot`, `flip-clock-meridium` |
+| Fallblattuhr | `flip-clock-wrapper`, `flip`, `play`, `flip-clock-before`, `flip-clock-active`, `up`, `down`, `inn`, `shadow`, `flip-clock-divider`, `flip-clock-dot`, `flip-clock-meridium` |
 | Wetter (eigene Daten) | `weatherFeed` am Widget, `weatherItem` (dazu `day` oder `night`), `weatherCity`, `weatherTemp`, `weatherDesc`, `weatherRange`, `weatherWind`, `weatherHumidity`, `weatherForecast`, `weatherForecastItem`, `weatherForecastDay`, `weatherForecastDate`, `weatherForecastText`, `weatherForecastRange` |
 
 Die CSS-Einstellungen eines Widgets im Editor (Schrift, Farbe, Rahmen, ...) gelten für das Widget selbst. Sie haben
-Vorrang vor `clock`, `date` und `weatherFeed`, die am Widget sitzen. Die inneren Teile der Klappzahluhr und der
+Vorrang vor `clock`, `date` und `weatherFeed`, die am Widget sitzen. Die inneren Teile der Fallblattuhr und der
 Wetterbox behalten ihre eigenen Farben; diese ändert man mit Regeln wie oben. Die Schriftgröße des Wetter-Widgets
 skaliert die ganze Box. Die Farben der SVG-Uhr, der Cool-Uhr und der Segmentanzeige sind Einstellungen der Widgets.
 
 ### Dunkles Design
 
 Die Zifferblätter der Uhren und die Wetterbox behalten ihre Farben in beiden Designs von vis-2. Nur was direkt auf
-der View liegt, ändert sich: die Punkte und AM/PM der Klappzahluhr. Siehe [Klappzahluhr](#klappzahluhr---tpltwflipclock).
+der View liegt, ändert sich: die Punkte und AM/PM der Fallblattuhr. Siehe [Fallblattuhr](#fallblattuhr---tpltwflipclock).
 
 ## Einfache Uhr - `tplTwSimpleClock`
 
@@ -88,7 +88,7 @@ Widget kein eigenes Aussehen mehr.
 
 | Einstellung | Attribut | Standard | Beschreibung |
 |---|---|---|---|
-| Keine Sekunden zeigen | `hideSeconds` | aus | Zeigt `hh:mm`. |
+| Sekunden ausblenden | `hideSeconds` | aus | Zeigt `hh:mm`. |
 | Blinken | `blink` | aus | Nur ohne Sekunden: Der Doppelpunkt verschwindet jede zweite Sekunde. Die Minuten verrutschen dabei nicht. |
 | Kein Stil | `noClass` | aus | Entfernt die Klasse `clock`, siehe oben. |
 
@@ -102,12 +102,12 @@ Das heutige Datum als Text. Es wechselt direkt nach Mitternacht.
 
 | Einstellung | Attribut | Standard | Beschreibung |
 |---|---|---|---|
-| Wochentag zeigen | `showWeekDay` | aus | Stellt den Wochentag voran: `Donnerstag, ...`. |
-| Kurzer Wochentag | `shortWeekDay` | aus | Nur mit *Wochentag zeigen*: `Do`, `Thu`, ... |
-| Kurzes Jahr | `shortYear` | aus | `26` statt `2026`. |
+| Wochentag anzeigen | `showWeekDay` | aus | Stellt den Wochentag voran: `Donnerstag, ...`. |
+| Wochentag abgekürzt | `shortWeekDay` | aus | Nur mit *Wochentag anzeigen*: `Do`, `Thu`, ... |
+| Jahr zweistellig | `shortYear` | aus | `26` statt `2026`. |
 | Führende Null | `prependZero` | an | `05` statt `5` für Tag und Monat. |
-| Monat als Text | `monthWord` | aus | `21. Mai 2026` statt Zahlen. |
-| Kurzer Monat | `shortMonth` | aus | Nur mit *Monat als Text*: die ersten drei Buchstaben, z. B. `Sep`. |
+| Monat ausgeschrieben | `monthWord` | aus | `21. Mai 2026` statt Zahlen. |
+| Monat abgekürzt | `shortMonth` | aus | Nur mit *Monat ausgeschrieben*: die ersten drei Buchstaben, z. B. `Sep`. |
 | US-Format | `americanOrder` | aus | Nur Englisch: Monat vor Tag. |
 | Kein Stil | `noClass` | aus | Entfernt die Klasse `date` (grauer fetter Text, 26 px), wie *Kein Stil* der [Einfachen Uhr](#einfache-uhr---tpltwsimpleclock). |
 
@@ -116,7 +116,7 @@ Die Formate hängen von der Sprache von vis-2 ab:
 | | Englisch | US-Format (Englisch) | Alle anderen Sprachen |
 |---|---|---|---|
 | Zahlen | `21/05/2026` | `05/21/2026` | `21.05.2026` |
-| Monat als Text | `21st May, 2026` | `May 21st, 2026` | `21. Mai 2026` |
+| Monat ausgeschrieben | `21st May, 2026` | `May 21st, 2026` | `21. Mai 2026` |
 
 Standardgröße: 134 x 33 px. Längere Texte, zum Beispiel mit Wochentag, brechen in eine zweite Zeile um, wenn das
 Widget nicht breit genug ist.
@@ -132,24 +132,24 @@ Seite des Widgets, und der Editor hält das Widget quadratisch.
 
 | Einstellung | Attribut | Standard | Beschreibung |
 |---|---|---|---|
-| Thema | `theme` | classic | Das Design, siehe Bild. Ein unbekannter Name zeigt `chunkySwiss`. |
-| Keine Sekunden zeigen | `noSeconds` | aus | Ohne Sekundenzeiger. Die Uhr wird dann alle 15 Sekunden neu gezeichnet. |
+| Theme | `theme` | classic | Das Design, siehe Bild. Ein unbekannter Name zeigt `chunkySwiss`. |
+| Sekundenzeiger ausblenden | `noSeconds` | aus | Ohne Sekundenzeiger. Die Uhr wird dann alle 15 Sekunden neu gezeichnet. |
 | Digitaluhr | `showDigital` | aus | Zeigt die Uhrzeit als Text unter der Mitte, ohne Sekunden. |
-| am/pm zeigen | `showAmPm` | aus | Nur mit *Digitaluhr*: 12-Stunden-Format mit `am` / `pm`. |
+| am/pm anzeigen | `showAmPm` | aus | Nur mit *Digitaluhr*: 12-Stunden-Format mit `am` / `pm`. |
 
 Einige Designs (`Sand`, `Sun`, `Tumb`, `Stone`, `Disc`) zeichnen über das runde Zifferblatt hinaus und werden am Rand
 des Widgets abgeschnitten, wie in vis-1. Standardgröße: 150 x 150 px.
 
-## Klappzahluhr - `tplTwFlipClock`
+## Fallblattuhr - `tplTwFlipClock`
 
-![Klappzahluhr](../img/flip-clock.png)
+![Fallblattuhr](../img/flip-clock.png)
 
 Eine Uhr mit Klappkarten für Stunden, Minuten und Sekunden. Wenn sich eine Ziffer ändert, klappt die obere Hälfte der
 Karte herunter.
 
 | Einstellung | Attribut | Standard | Beschreibung |
 |---|---|---|---|
-| Uhrtyp | `face` | 24 Stunden | `24 Stunden` (`TwentyFourHourClock`) oder `12 Stunden (AM/PM)` (`TwelveHourClock`). Die 12-Stunden-Uhr zeigt 12:00 bis 11:59 und `AM` / `PM` hinter den Sekunden. |
+| Zeitformat | `face` | 24 Stunden | `24 Stunden` (`TwentyFourHourClock`) oder `12 Stunden (AM/PM)` (`TwelveHourClock`). Die 12-Stunden-Uhr zeigt 12:00 bis 11:59 und `AM` / `PM` hinter den Sekunden. |
 
 Die Uhr hat eine feste Größe und lässt sich nicht verändern: 500 px breit mit 24 Stunden, 600 px mit 12 Stunden, etwa
 110 px hoch. Wie in vis-1 beginnen die Karten 1 em rechts und unterhalb der linken oberen Ecke des Widgets. Die
@@ -157,15 +157,15 @@ Farben lassen sich mit [eigenem CSS](#eigenes-css) ändern.
 
 Im dunklen Design von vis-2 werden die Punkte und `AM` / `PM` hell, damit sie auf einer dunklen View sichtbar bleiben:
 
-![Klappzahluhr im dunklen Design](../img/flip-clock-dark.png)
+![Fallblattuhr im dunklen Design](../img/flip-clock-dark.png)
 
 ## Wetter (eigene Daten) - `tplTwWeather`
 
 ![Wetter](../img/weather.png)
 
 Das aktuelle Wetter und eine Vorhersage für heute und bis zu sechs weitere Tage. Das Widget nimmt seine Werte aus
-beliebigen Datenpunkten, zum Beispiel des Adapters *daswetter*, *accuweather* oder *weatherunderground*: Man wählt für
-jeden Wert einen Datenpunkt aus.
+beliebigen Zuständen, zum Beispiel des Adapters *daswetter*, *accuweather* oder *weatherunderground*: Man wählt für
+jeden Wert einen Zustand aus.
 
 Die Box zeigt von oben nach unten:
 
@@ -188,8 +188,8 @@ so, wie der Adapter ihn liefert.
 | Einstellung | Attribut | Standard | Beschreibung |
 |---|---|---|---|
 | Stadt | `city` | | Name über der Temperatur, in Großbuchstaben. |
-| Sprache | `language` | wie vis | Sprache der Wochentage, Monate, Beschriftungen und Wetterlagen. |
-| Geschwindigkeitseinheit | `units_speed` | `km/h` | Wird an die Windgeschwindigkeit angehängt. |
+| Sprache | `language` | Wie in vis | Sprache der Wochentage, Monate, Beschriftungen und Wetterlagen. |
+| Einheit der Windgeschwindigkeit | `units_speed` | `km/h` | Wird an die Windgeschwindigkeit angehängt. |
 
 **Gruppe „Jetzt“** - heute und das aktuelle Wetter:
 
@@ -197,11 +197,11 @@ so, wie der Adapter ihn liefert.
 |---|---|---|
 | Temperatur-ID | `temperature-0-oid` | Aktuelle Temperatur. |
 | Wetterlage-ID | `condition-0-oid` | Aktuelle Wetterlage als Text. |
-| Luftfeuchtigkeit-ID | `humidity-0-oid` | Luftfeuchtigkeit in %. |
-| Min. Temperatur-ID / Max. Temperatur-ID | `temperature-min-0-oid` / `temperature-max-0-oid` | Minimum und Maximum von heute. |
-| Windgeschwindigkeit-ID | `wind-speed-0-oid` | Windgeschwindigkeit. Ohne sie gibt es keine Windzeile. |
-| Windrichtung-ID | `wind-dir-0-oid` | Richtung in Grad (0 = Nord) oder als Text. |
-| Bild-URL-ID | `icon-0-oid` | Ein Datenpunkt mit der URL eines Bildes. |
+| ID Luftfeuchtigkeit | `humidity-0-oid` | Luftfeuchtigkeit in %. |
+| Tiefsttemperatur-ID / Höchsttemperatur-ID | `temperature-min-0-oid` / `temperature-max-0-oid` | Minimum und Maximum von heute. |
+| Windgeschwindigkeits-ID | `wind-speed-0-oid` | Windgeschwindigkeit. Ohne sie gibt es keine Windzeile. |
+| Windrichtungs-ID | `wind-dir-0-oid` | Richtung in Grad (0 = Nord) oder als Text. |
+| Icon-URL-ID | `icon-0-oid` | Ein Zustand mit der URL eines Bildes. |
 
 **Gruppen „Morgen“, „Übermorgen“, „In 3 Tagen“ ... „In 6 Tagen“** - die Vorhersage, die Attributnamen enthalten die
 Nummer des Tages (`1` = morgen ... `6`):
@@ -209,8 +209,8 @@ Nummer des Tages (`1` = morgen ... `6`):
 | Einstellung | Attribut | Beschreibung |
 |---|---|---|
 | Wetterlage-ID | `condition-1-oid` | Wetterlage des Tages. |
-| Min. Temperatur-ID / Max. Temperatur-ID | `temperature-min-1-oid` / `temperature-max-1-oid` | Temperaturen des Tages. |
-| Bild-URL-ID | `icon-1-oid` | URL des Bildes für den Tag. |
+| Tiefsttemperatur-ID / Höchsttemperatur-ID | `temperature-min-1-oid` / `temperature-max-1-oid` | Temperaturen des Tages. |
+| Icon-URL-ID | `icon-1-oid` | URL des Bildes für den Tag. |
 
 Die Vorhersage endet beim ersten Tag, der weder Temperaturen noch eine Wetterlage hat. Zeilen für Werte, die nicht
 gesetzt sind, entfallen. Statt einer Objekt-ID nimmt jedes Feld auch ein Binding wie `{weather.0.current.temp}`.
@@ -224,16 +224,16 @@ hält das Widget quadratisch.
 
 | Einstellung | Attribut | Standard | Beschreibung |
 |---|---|---|---|
-| Viertel-Textgröße | `quadSize` | 60 | Größe der Zahlen 12, 3, 6 und 9, bezogen auf eine Uhr von 900 Einheiten. |
-| Viertel-Textfarbe | `quadColor` | `#333` | Farbe dieser Zahlen. |
-| Viertel-Strichfarbe | `quadTickColor` | `#333` | Farbe der Striche an jeder fünften Minute. |
-| Minuten-Textgröße | `textSize` | 30 | Größe der Minutenzahlen 0, 5, 10, ... außerhalb des Rings. |
-| Minuten-Textfarbe | `textColor` | `#555` | Farbe der Minutenzahlen. |
-| Farbe der kleinen Striche | `tickColor` | `#555` | Farbe der übrigen Striche. |
-| Sekundenzeiger zeigen | `isSeconds` | aus | Zeigt den Sekundenzeiger. |
+| Größe der Viertelzahlen | `quadSize` | 60 | Größe der Zahlen 12, 3, 6 und 9, bezogen auf eine Uhr von 900 Einheiten. |
+| Farbe der Viertelzahlen | `quadColor` | `#333` | Farbe dieser Zahlen. |
+| Farbe der Stundenstriche | `quadTickColor` | `#333` | Farbe der Striche an jeder fünften Minute. |
+| Größe der Minutenzahlen | `textSize` | 30 | Größe der Minutenzahlen 0, 5, 10, ... außerhalb des Rings. |
+| Farbe der Minutenzahlen | `textColor` | `#555` | Farbe der Minutenzahlen. |
+| Farbe der Minutenstriche | `tickColor` | `#555` | Farbe der übrigen Striche. |
+| Sekundenzeiger anzeigen | `isSeconds` | aus | Zeigt den Sekundenzeiger. |
 | Zeigerfarbe | `handsColor` | `#111` | Farbe von Stunden- und Minutenzeiger. |
-| Farbe der Zeigerlinie | `handsColorLine` | `#666` | Farbe der Linie in den Zeigern. |
-| Sekundenzeigerfarbe | `handsSecColor` | `#be5639` | Nur mit *Sekundenzeiger zeigen*. |
+| Farbe der Zeiger-Innenlinie | `handsColorLine` | `#666` | Farbe der Linie in den Zeigern. |
+| Farbe des Sekundenzeigers | `handsSecColor` | `#be5639` | Nur mit *Sekundenzeiger anzeigen*. |
 | Schriftart | `textFont` | Verdana | Schrift aller Zahlen. |
 
 Standardgröße: 100 x 100 px.
@@ -258,7 +258,7 @@ sehen gleich aus.
 
 | Einstellung | Attribut | Standard | Beschreibung |
 |---|---|---|---|
-| Objekt-ID | `oid` | | Ein Datenpunkt, dessen Wert gezeigt wird. |
+| Objekt-ID | `oid` | | Ein Zustand, dessen Wert gezeigt wird. |
 | Text | `text` | | Ein fester Text. Nur ohne *Objekt-ID*. |
 
 **Gruppe „Uhr“**
@@ -266,27 +266,27 @@ sehen gleich aus.
 | Einstellung | Attribut | Standard | Beschreibung |
 |---|---|---|---|
 | Uhr aktivieren | `clock` | an | Zeigt die Uhrzeit, wenn weder *Objekt-ID* noch *Text* gesetzt sind. |
-| Sekunden zeigen | `seconds` | an | `hh:mm:ss` statt `hh:mm`. Ist es aus und die Vorlage die Standardvorlage `##:##:##`, verwendet das Widget `##:##` - auch für einen Wert oder einen Text. |
+| Sekunden anzeigen | `seconds` | an | `hh:mm:ss` statt `hh:mm`. Ist es aus und das Muster das Standardmuster `##:##:##`, verwendet das Widget `##:##` - auch für einen Wert oder einen Text. |
 
 **Gruppe „Stil“**
 
 | Einstellung | Attribut | Standard | Beschreibung |
 |---|---|---|---|
-| Vorlage | `pattern` | `##:##:##` | Ein `#` pro Zeichen. `.` und `:` sind schmale Plätze für einen Punkt oder Doppelpunkt, ein Leerzeichen ist eine Lücke. Jeder Platz nimmt ein Zeichen des Werts, ein Wert `21.5` braucht also die Vorlage `##.#`. Andere Zeichen lassen die Anzeige leer. |
+| Muster | `pattern` | `##:##:##` | Ein `#` pro Zeichen. `.` und `:` sind schmale Plätze für einen Punkt oder Doppelpunkt, ein Leerzeichen ist eine Lücke. Jeder Platz nimmt ein Zeichen des Werts, ein Wert `21.5` braucht also das Muster `##.#`. Andere Zeichen lassen die Anzeige leer. |
 | Segmentfarbe AN / AUS | `colorOn` / `colorOff` | schwarz / 10 % schwarz | Farben der leuchtenden und der dunklen Segmente. |
-| Intervall für Lauftext (ms) | `runStepInterval` | 0 | Für einen Wert oder Text: Schiebt den Text alle so viele Millisekunden um ein Zeichen nach links und lässt ihn von rechts wieder hereinlaufen. 0: kein Lauftext. |
+| Lauftext-Intervall (ms) | `runStepInterval` | 0 | Für einen Wert oder Text: Schiebt den Text alle so viele Millisekunden um ein Zeichen nach links und lässt ihn von rechts wieder hereinlaufen. 0: kein Lauftext. |
 | Anzahl der Segmente | `segmentCount` | 7 | 7, 14 oder 16 Segmente pro Zeichen. |
 | Neigungswinkel | `displayAngle` | 9 | Schräglage der Zeichen in Grad. |
 | Zeichenhöhe / Zeichenbreite | `digitHeight` / `digitWidth` | 20 / 12 | Proportionen eines Zeichens. |
 | Zeichenabstand | `digitDistance` | 2 | Abstand zwischen den Zeichen. |
 | Segmentbreite | `segmentWidth` | 3 | Dicke der Segmente. |
 | Segmentabstand | `segmentDistance` | 0.5 | Lücke zwischen den Segmenten. |
-| Ecktyp | `cornerType` | spitz | Form der Segmentenden, siehe unten. |
+| Eckenform | `cornerType` | Spitz | Form der Segmentenden, siehe unten. |
 
 ![Ecktypen](../img/segment-corners.png)
 
-Die Namen der Ecktypen stammen aus vis-1 und passen nicht ganz zu dem, was sie zeichnen: *spitz* ergibt abgerundete
-Enden, und *gerundet* sieht aus wie *symmetrisch*. Sie wurden beibehalten, damit bestehende Projekte gleich aussehen.
+Die Namen der Ecktypen stammen aus vis-1 und passen nicht ganz zu dem, was sie zeichnen: *Spitz* ergibt abgerundete
+Enden, und *Abgerundet* sieht aus wie *Symmetrisch*. Sie wurden beibehalten, damit bestehende Projekte gleich aussehen.
 
 Standardgröße: 100 x 30 px.
 
@@ -309,5 +309,5 @@ funktionieren ohne Änderungen weiter. Einige Details funktionieren anders:
   Farben der ersten.
 - **Cool-Uhr und Segmentanzeige:** scharf auf hochauflösenden Bildschirmen.
 - Die Widgets **HtcWeather** und **YahooWeather** von vis-1 gibt es nicht, da der Yahoo!-Wetterdienst, den sie
-  brauchten, abgeschaltet wurde. Stattdessen *Wetter (eigene Daten)* mit den Datenpunkten eines Wetter-Adapters
+  brauchten, abgeschaltet wurde. Stattdessen *Wetter (eigene Daten)* mit den Zuständen eines Wetter-Adapters
   verwenden.
