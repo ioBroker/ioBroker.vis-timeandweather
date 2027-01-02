@@ -193,7 +193,7 @@ const WEATHER_WORDS: Record<Lang, Record<WeatherWord, string>> = {
     en: { High: 'High', Low: 'Low', Wind: 'Wind', Humidity: 'Humidity', Temperature: 'Temperature' },
     de: { High: 'Höchste', Low: 'Niedrigste', Wind: 'Wind', Humidity: 'Luftfeuchte', Temperature: 'Temperatur' },
     ru: { High: 'Макс.', Low: 'Мин.', Wind: 'Ветер', Humidity: 'Влажность', Temperature: 'Температура' },
-    pt: { High: 'Máx.', Low: 'Mín.', Wind: 'Vento', Humidity: 'Humidade', Temperature: 'Temperatura' },
+    pt: { High: 'Máx.', Low: 'Mín.', Wind: 'Vento', Humidity: 'Umidade', Temperature: 'Temperatura' },
     nl: { High: 'Max.', Low: 'Min.', Wind: 'Wind', Humidity: 'Luchtvochtigheid', Temperature: 'Temperatuur' },
     fr: { High: 'Max.', Low: 'Min.', Wind: 'Vent', Humidity: 'Humidité', Temperature: 'Température' },
     it: { High: 'Max.', Low: 'Min.', Wind: 'Vento', Humidity: 'Umidità', Temperature: 'Temperatura' },
