@@ -55,7 +55,7 @@
   "language": "Language",
   "monthWord": "Month as word",
   "noClass": "No style",
-  "noClass_tooltip": "Removes the built-in style class, so that the widget can be styled with an own class or own CSS",
+  "noClass_tooltip": "Removes the built-in style class so that the widget can be styled with a custom class or custom CSS",
   "noSeconds": "Hide second hand",
   "oid": "Object ID",
   "pattern": "Pattern",
